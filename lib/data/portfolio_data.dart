@@ -330,6 +330,12 @@ class PortfolioData {
           'https://play.google.com/store/apps/details?id=com.dexcode.photo_lab',
       appStoreUrl:
           'https://apps.apple.com/in/app/my-clickerr/id1670190038?platform=iphone',
+      iconAsset: 'assets/images/apps/myclickerr_icon.png',
+      screenshots: [
+        'assets/images/apps/myclickerr_shot1.png',
+        'assets/images/apps/myclickerr_shot2.png',
+        'assets/images/apps/myclickerr_shot3.png',
+      ],
       featured: true,
     ),
     ProjectItem(
