@@ -3,48 +3,39 @@ import '../core/theme/app_theme.dart';
 import '../core/utils/responsive.dart';
 import 'section_header.dart';
 
-/// High-demand Flutter Developer Tech Stack & Skills Matrix across 4 core domains.
+/// Concise, senior-level Tech Stack & Capabilities Matrix across 4 core domains.
 class SkillsSection extends StatelessWidget {
   const SkillsSection({super.key});
 
   static const _groups = [
     (
       icon: Icons.flutter_dash_rounded,
-      eyebrow: 'CORE FLUTTER & ARCHITECTURE',
+      eyebrow: 'ARCHITECTURE & STATE',
       title: 'Flutter, State & Performance',
       skills: [
-        'Flutter (Android, iOS, Desktop, Web)',
-        'Dart 3 & Null Safety',
-        'BLoC / Cubit',
-        'Riverpod',
-        'Provider & GetX',
+        'Dart 3 & Multi-Platform UI',
+        'BLoC / Cubit & Provider',
+        'Riverpod & GetX',
         'Clean Architecture & MVVM',
-        'GetIt Dependency Injection',
+        'Dependency Injection (GetIt)',
         'GoRouter & Deep Linking',
-        'Platform Channels (Native Android)',
-        'Isolates & Async Streams',
-        'Custom Animations & Responsive UI',
+        'Platform Channels & Isolates',
         'Localization (RTL / LTR)',
       ],
     ),
     (
       icon: Icons.dns_outlined,
-      eyebrow: 'BACKENDS, DATABASES & DEVOPS',
-      title: 'Node.js, Laravel, Cloud & CI/CD',
+      eyebrow: 'DATA, BACKENDS & RELEASES',
+      title: 'Offline Sync, APIs & Telemetry',
       skills: [
-        'Node.js & Express APIs',
-        'Laravel REST APIs & Admin Panels',
-        'Firebase (Auth, Firestore, Storage)',
-        'Python Flask REST APIs',
-        'Drift (SQLite) Offline-First Sync',
+        'Drift (SQLite) & Offline Queues',
         'Mutex & Concurrency Control',
-        'connectivity_plus Network Queues',
-        'Large Dataset Tuning (90k+ Rows)',
-        'Hive & SharedPreferences',
-        'MS SQL, MySQL & Oracle SQL',
-        'Dio & Retry Interceptors',
+        'Large Dataset Imports (90k+ Rows)',
+        'Node.js & Laravel API Integration',
+        'Firebase Auth, Firestore & Storage',
+        'Crashlytics & Production Telemetry',
         'Unit & Widget Testing',
-        'GitHub Actions & App Store / Play CI/CD',
+        'App Store & Play Store CI/CD',
       ],
     ),
     (
@@ -52,34 +43,28 @@ class SkillsSection extends StatelessWidget {
       eyebrow: 'PAYMENTS, REAL-TIME & HARDWARE',
       title: 'EFTPOS, Stripe & Live Integrations',
       skills: [
-        'EFTPOS Servers & Payment Terminals',
-        'Stripe & eWAY Payment Gateways',
-        'Card, Cash & Split Tender Checkout',
+        'EFTPOS Servers & Terminals',
+        'Stripe & eWAY Gateways',
+        'Card, Cash & Split Tenders',
         'Socket.IO Multi-Terminal Sync',
-        'Firebase FCM & OneSignal Push',
-        'Awesome Notifications',
-        'GoDEX DT2 Thermal Labels (EZPL / ZPL)',
-        '58mm / 80mm ESC/POS Thermal Printing',
-        'PDF & Barcode Generation',
-        'ZegoCloud Audio/Video Calls',
-        'Google Maps & Live GPS Tracking',
-        'AdMob & In-App Purchases',
+        'Push Notification Pipelines (FCM / OneSignal)',
+        'GoDEX Thermal Labels (EZPL / ZPL)',
+        'ESC/POS Thermal & PDF Printing',
+        'ZegoCloud Video & Google Maps GPS',
       ],
     ),
     (
       icon: Icons.verified_user_outlined,
-      eyebrow: 'SECURITY, CRYPTOGRAPHY & AI',
-      title: 'App Security & Applied AI',
+      eyebrow: 'SECURITY & APPLIED AI',
+      title: 'App Security & Vision APIs',
       skills: [
         'AES & Symmetric Payload Encryption',
         'SHA-256 & HMAC Request Signing',
-        'FlutterSecureStorage & Token Vaults',
-        'OAuth2 & JWT Token Refresh',
+        'Secure Local Token Storage',
+        'OAuth2 & JWT Refresh Interceptors',
         'Role-Based Access Control (RBAC)',
         'PyTorch & Detecto ML Models',
-        'Computer Vision API Integration',
-        'AI-Assisted Dev (ChatGPT, Gemini, Antigravity)',
-        'Git, GitHub, GitLab & Bitbucket',
+        'Python Flask Vision APIs',
       ],
     ),
   ];
@@ -95,8 +80,8 @@ class SkillsSection extends StatelessWidget {
             eyebrow: 'Tech Stack',
             title: 'Tools & Technologies.',
             subtitle:
-                'High-demand Flutter, Node.js, Laravel, real-time, and security '
-                'skills proven across 15+ shipped mobile and desktop apps.',
+                'Production-tested architectural capabilities across mobile apps, '
+                'offline-first Windows POS systems, payments, and hardware.',
           ),
           const SizedBox(height: 32),
           LayoutBuilder(

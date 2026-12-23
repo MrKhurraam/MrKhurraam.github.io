@@ -180,9 +180,9 @@ class HeroSection extends StatelessWidget {
         ),
         const SizedBox(height: 34),
 
-        // Clean inline links bar (including WhatsApp & Phone)
+        // Clean inline links bar (Email lives cleanly in the Profile Card)
         Wrap(
-          spacing: 18,
+          spacing: 20,
           runSpacing: 12,
           children: [
             _MinimalLink(
@@ -201,15 +201,6 @@ class HeroSection extends StatelessWidget {
               label: 'LinkedIn',
               onTap: () =>
                   LinkHelper.openUrl(context, PortfolioData.linkedInUrl),
-            ),
-            _MinimalLink(
-              icon: Icons.copy_rounded,
-              label: PortfolioData.email,
-              onTap: () => LinkHelper.copyToClipboard(
-                context,
-                PortfolioData.email,
-                message: 'Email copied: ${PortfolioData.email}',
-              ),
             ),
           ],
         ),
@@ -349,10 +340,16 @@ class _DeveloperSnapshotCard extends StatelessWidget {
                 LinkHelper.openUrl(context, PortfolioData.koderspointAwardUrl),
           ),
           const SizedBox(height: 12),
-          const _SnapshotRow(
+          _SnapshotRow(
             icon: Icons.mail_outline_rounded,
-            label: 'Primary Contact',
+            label: 'Primary Contact (Click to Copy)',
             value: PortfolioData.email,
+            trailingIcon: Icons.copy_rounded,
+            onTap: () => LinkHelper.copyToClipboard(
+              context,
+              PortfolioData.email,
+              message: 'Email copied: ${PortfolioData.email}',
+            ),
           ),
           const SizedBox(height: 20),
           const Wrap(
@@ -378,12 +375,14 @@ class _SnapshotRow extends StatelessWidget {
     required this.label,
     required this.value,
     this.onTap,
+    this.trailingIcon,
   });
 
   final IconData icon;
   final String label;
   final String value;
   final VoidCallback? onTap;
+  final IconData? trailingIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -429,9 +428,9 @@ class _SnapshotRow extends StatelessWidget {
                     ),
                   ),
                   if (onTap != null) ...[
-                    const SizedBox(width: 4),
+                    const SizedBox(width: 5),
                     Icon(
-                      Icons.arrow_outward_rounded,
+                      trailingIcon ?? Icons.arrow_outward_rounded,
                       size: 14,
                       color: context.colors.primary,
                     ),
@@ -467,12 +466,12 @@ class _ProductionGlanceStrip extends StatelessWidget {
     (
       icon: Icons.credit_card_rounded,
       title: 'Payments & Gateways',
-      detail: 'Stripe • eWAY • EFTPOS • Card & Cash',
+      detail: 'Stripe • eWAY • EFTPOS',
     ),
     (
       icon: Icons.point_of_sale_rounded,
       title: 'POS & Hardware Printing',
-      detail: 'Offline Mutex • GoDEX EZPL • ESC/POS',
+      detail: 'Offline Mutex • EZPL & ESC/POS',
     ),
     (
       icon: Icons.location_on_outlined,
@@ -482,12 +481,12 @@ class _ProductionGlanceStrip extends StatelessWidget {
     (
       icon: Icons.video_call_outlined,
       title: 'Audio & Video Calling',
-      detail: 'ZegoCloud HD • Realtime Chat',
+      detail: 'ZegoCloud HD • Live Chat',
     ),
     (
       icon: Icons.notifications_active_outlined,
       title: 'Push Notifications',
-      detail: 'Firebase FCM • OneSignal • Alerts',
+      detail: 'Firebase FCM • OneSignal',
     ),
     (
       icon: Icons.sync_rounded,
@@ -497,12 +496,12 @@ class _ProductionGlanceStrip extends StatelessWidget {
     (
       icon: Icons.enhanced_encryption_outlined,
       title: 'Security & Encryption',
-      detail: 'AES / SHA-256 • OAuth2 • Vaults',
+      detail: 'AES-256 • HMAC • OAuth2',
     ),
     (
       icon: Icons.speed_rounded,
       title: 'Scale & Performance',
-      detail: '90k+ Row Imports • Isolates • Profiling',
+      detail: '90k+ Rows • Dart Isolates',
     ),
   ];
 

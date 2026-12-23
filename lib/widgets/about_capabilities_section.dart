@@ -21,10 +21,10 @@ class AboutCapabilitiesSection extends StatelessWidget {
           const SectionHeader(
             index: '01',
             eyebrow: 'About & Craft',
-            title: 'Built for Real-World Production.',
+            title: 'Engineering Ownership.',
             subtitle:
-                'Cross-platform Flutter engineering across mobile apps, EFTPOS & '
-                'Stripe payments, push notifications, and offline-first desktop systems.',
+                'How I architect, ship, and maintain reliable software from '
+                'local databases and hardware peripherals to live app stores.',
           ),
           const SizedBox(height: 36),
 
@@ -57,19 +57,18 @@ class AboutCapabilitiesSection extends StatelessWidget {
               final pillars = [
                 (
                   icon: Icons.layers_outlined,
-                  eyebrow: 'FLUTTER, POS & HARDWARE',
+                  eyebrow: 'POS, OFFLINE & HARDWARE',
                   title: 'Offline-First, EFTPOS & Printing',
                   body:
-                      'Production Flutter apps across Android, iOS, Windows & Web — '
-                      'built with Drift SQLite offline queues, mutex-safe concurrency, '
-                      'EFTPOS / Stripe / eWAY payments, GoDEX EZPL label printers, '
-                      'and 90k+ record performance tuning.',
+                      'Resilient Windows & mobile workflows with Drift SQLite '
+                      'transaction queues, mutex locking for multi-instance safety, '
+                      'EFTPOS / Stripe / eWAY payments, and GoDEX EZPL + ESC/POS printing.',
                   tags: [
-                    'Flutter',
                     'Drift SQLite',
                     'Mutex Sync',
                     'EFTPOS / Stripe',
                     'GoDEX EZPL',
+                    '90k+ Row Imports',
                   ],
                 ),
                 (
@@ -89,19 +88,19 @@ class AboutCapabilitiesSection extends StatelessWidget {
                   ],
                 ),
                 (
-                  icon: Icons.auto_awesome_outlined,
-                  eyebrow: 'REAL-TIME, PUSH & AI WORKFLOWS',
-                  title: 'Notifications, APIs & AI-Assisted Dev',
+                  icon: Icons.sync_rounded,
+                  eyebrow: 'REAL-TIME, PUSH & RELEASE OPS',
+                  title: 'Notifications, APIs & Releases',
                   body:
-                      'Real-time Socket.IO sync, Firebase FCM & OneSignal push '
-                      'notifications, Node.js & Laravel integrations — plus AI-assisted '
-                      'architecture, debugging & delivery using ChatGPT, Gemini & coding agents.',
+                      'Live Socket.IO multi-terminal sync, Firebase FCM & OneSignal '
+                      'notification pipelines, Node.js & Laravel API integration, '
+                      'Crashlytics telemetry, and Play Store / App Store delivery.',
                   tags: [
+                    'Socket.IO',
                     'Firebase FCM',
                     'OneSignal',
                     'Node.js / Laravel',
-                    'ChatGPT & Gemini',
-                    'Coding Agents',
+                    'Store CI/CD',
                   ],
                 ),
               ];

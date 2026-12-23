@@ -30,14 +30,13 @@ class PortfolioData {
       'https://www.linkedin.com/posts/muhammad-khurram-shahzad-416218239_employeeoftheyear-gratitude-koderspoint-share-7149462321046753280-X0U9';
 
   static const String aboutStory =
-      'I’m a Senior Flutter Engineer with 4+ years of production experience shipping '
-      'business-critical mobile and Windows desktop applications — where database '
-      'consistency, offline reliability, hardware protocols, and payment accuracy '
-      'matter as much as clean UI.\n\n'
-      'My core work centers on offline-first POS systems (Drift SQLite + mutex-safe '
-      'queues handling 90k+ catalog rows with batched imports), EFTPOS / Stripe / eWAY '
-      'payments, GoDEX EZPL & ESC/POS thermal printing, and real-time Socket.IO, '
-      'Firebase FCM & OneSignal notification pipelines.';
+      'I approach Flutter engineering with a production-first mindset — owning the '
+      'hard parts beyond UI: database locking and offline queue recovery, Windows '
+      'packaging and hardware protocols, financial reconciliation accuracy, and '
+      'smooth Play Store & App Store release cycles.\n\n'
+      'Rather than over-engineering with trendy abstractions, I choose pragmatic '
+      'architectures (Provider, BLoC, Riverpod, Repository/Service layers) that '
+      'keep large codebases fast, testable, and maintainable under real-world load.';
 
   static const List<({String value, String label})> heroStats = [
     (value: '4+', label: 'Years in Flutter'),
