@@ -297,7 +297,7 @@ class PortfolioData {
           'https://play.google.com/store/apps/details?id=com.elemed.app&hl=en&gl=US',
       appStoreUrl:
           'https://apps.apple.com/pk/app/elemed/id6451230141?platform=iphone',
-      iconAsset: 'assets/images/apps/elemed_icon.jpg',
+      iconAsset: 'assets/images/apps/elemed_icon.png',
       featured: true,
     ),
     ProjectItem(

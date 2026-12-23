@@ -499,6 +499,61 @@ class _SpotlightCard extends StatelessWidget {
                   ],
                 ],
               ),
+            )
+          else if (project.id == 'elemed')
+            Container(
+              height: 240,
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: context.borderColor),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.asset(
+                    'assets/images/apps/elemed_wordmark.png',
+                    height: 68,
+                    fit: BoxFit.contain,
+                  ),
+                  const SizedBox(height: 18),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: const [
+                      _ElemedPill(
+                        icon: Icons.person_outline_rounded,
+                        label: 'Patient',
+                      ),
+                      _ElemedPill(
+                        icon: Icons.medical_services_outlined,
+                        label: 'Doctor',
+                      ),
+                      _ElemedPill(
+                        icon: Icons.headset_mic_outlined,
+                        label: 'Dispatcher',
+                      ),
+                      _ElemedPill(
+                        icon: Icons.local_shipping_outlined,
+                        label: 'Driver',
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    'ZegoCloud HD Video  •  Live Ambulance GPS  •  Stripe  •  OneSignal',
+                    textAlign: TextAlign.center,
+                    style: AppTheme.mono(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFF1E3A8A),
+                    ),
+                  ),
+                ],
+              ),
             ),
 
           const SizedBox(height: 16),
@@ -809,6 +864,39 @@ class _LinkChipButton extends StatelessWidget {
         side: BorderSide(color: context.borderColor),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      ),
+    );
+  }
+}
+
+class _ElemedPill extends StatelessWidget {
+  const _ElemedPill({required this.icon, required this.label});
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF4ED),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFFED7AA)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 13, color: const Color(0xFFEA580C)),
+          const SizedBox(width: 5),
+          Text(
+            label,
+            style: AppTheme.mono(
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              color: const Color(0xFF9A3412),
+            ),
+          ),
+        ],
       ),
     );
   }
