@@ -354,6 +354,7 @@ class PortfolioData {
       screenshots: [
         'assets/images/apps/qout_shot1.jpg',
         'assets/images/apps/qout_shot2.jpg',
+        'assets/images/apps/qout_shot3.jpg',
       ],
       featured: true,
     ),
@@ -407,6 +408,11 @@ class PortfolioData {
       playStoreUrl:
           'https://play.google.com/store/apps/details?id=iih.tpa.com',
       iconAsset: 'assets/images/apps/iih_tpa_icon.jpg',
+      screenshots: [
+        'assets/images/apps/iih_tpa_shot1.jpg',
+        'assets/images/apps/iih_tpa_shot2.jpg',
+        'assets/images/apps/iih_tpa_shot3.jpg',
+      ],
     ),
     ProjectItem(
       id: 'alpha-study',

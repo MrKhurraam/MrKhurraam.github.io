@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../core/theme/app_theme.dart';
@@ -219,45 +220,47 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                 ),
                 const SizedBox(height: 16),
 
-                // Visual previews (desktop preview or mobile screenshot strip)
+                // Visual previews (clickable to open crisp full-screen lightbox)
                 if (project.previewAsset != null) ...[
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        border: Border.all(color: ctx.borderColor),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Image.asset(
-                        project.previewAsset!,
-                        fit: BoxFit.cover,
-                      ),
+                  _ZoomableImageTile(
+                    assetPath: project.previewAsset!,
+                    fit: BoxFit.cover,
+                    onTap: () => _openImageGallery(
+                      ctx,
+                      images: [project.previewAsset!],
+                      initialIndex: 0,
+                      title: project.title,
                     ),
                   ),
                   const SizedBox(height: 18),
                 ] else if (project.screenshots.isNotEmpty) ...[
                   SizedBox(
-                    height: 240,
+                    height: 290,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       itemCount: project.screenshots.length,
                       separatorBuilder: (_, __) => const SizedBox(width: 12),
-                      itemBuilder: (_, idx) => ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            border: Border.all(color: ctx.borderColor),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Image.asset(
-                            project.screenshots[idx],
-                            fit: BoxFit.cover,
-                          ),
+                      itemBuilder: (_, idx) => _ZoomableImageTile(
+                        assetPath: project.screenshots[idx],
+                        fit: BoxFit.contain,
+                        onTap: () => _openImageGallery(
+                          ctx,
+                          images: project.screenshots,
+                          initialIndex: idx,
+                          title: project.title,
                         ),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 18),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Click any screenshot to inspect full-size',
+                    style: AppTheme.mono(
+                      fontSize: 11,
+                      color: ctx.mutedText,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
                 ],
 
                 Text(project.description, style: ctx.texts.bodyLarge),
@@ -374,6 +377,7 @@ class _AppIconBadge extends StatelessWidget {
           child: Image.asset(
             project.iconAsset!,
             fit: BoxFit.cover,
+            filterQuality: FilterQuality.high,
           ),
         ),
       );
@@ -452,22 +456,20 @@ class _SpotlightCard extends StatelessWidget {
           ),
           const SizedBox(height: 16),
 
-          // Real Screenshot Showcase Stage
+          // Real Screenshot Showcase Stage (high-quality + clickable lightbox)
           if (project.previewAsset != null)
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Container(
-                height: 240,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: context.bgColor,
-                  border: Border.all(color: context.borderColor),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Image.asset(
-                  project.previewAsset!,
-                  fit: BoxFit.cover,
-                  alignment: Alignment.topLeft,
+            SizedBox(
+              height: 240,
+              width: double.infinity,
+              child: _ZoomableImageTile(
+                assetPath: project.previewAsset!,
+                fit: BoxFit.cover,
+                alignment: Alignment.topLeft,
+                onTap: () => _openImageGallery(
+                  context,
+                  images: [project.previewAsset!],
+                  initialIndex: 0,
+                  title: project.title,
                 ),
               ),
             )
@@ -486,11 +488,15 @@ class _SpotlightCard extends StatelessWidget {
                 children: [
                   for (var i = 0; i < project.screenshots.length; i++) ...[
                     Expanded(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
-                        child: Image.asset(
-                          project.screenshots[i],
-                          fit: BoxFit.contain,
+                      child: _ZoomableImageTile(
+                        assetPath: project.screenshots[i],
+                        fit: BoxFit.contain,
+                        showBorder: false,
+                        onTap: () => _openImageGallery(
+                          context,
+                          images: project.screenshots,
+                          initialIndex: i,
+                          title: project.title,
                         ),
                       ),
                     ),
@@ -897,6 +903,328 @@ class _ElemedPill extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// High-quality clickable screenshot tile with subtle hover zoom icon.
+class _ZoomableImageTile extends StatefulWidget {
+  const _ZoomableImageTile({
+    required this.assetPath,
+    required this.onTap,
+    this.fit = BoxFit.contain,
+    this.alignment = Alignment.center,
+    this.showBorder = true,
+  });
+
+  final String assetPath;
+  final VoidCallback onTap;
+  final BoxFit fit;
+  final Alignment alignment;
+  final bool showBorder;
+
+  @override
+  State<_ZoomableImageTile> createState() => _ZoomableImageTileState();
+}
+
+class _ZoomableImageTileState extends State<_ZoomableImageTile> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(10),
+          child: Container(
+            decoration: widget.showBorder
+                ? BoxDecoration(
+                    border: Border.all(
+                      color: _hovered
+                          ? context.colors.primary.withValues(alpha: 0.6)
+                          : context.borderColor,
+                    ),
+                    borderRadius: BorderRadius.circular(10),
+                  )
+                : null,
+            child: Stack(
+              fit: StackFit.passthrough,
+              alignment: Alignment.center,
+              children: [
+                Image.asset(
+                  widget.assetPath,
+                  fit: widget.fit,
+                  alignment: widget.alignment,
+                  filterQuality: FilterQuality.high,
+                ),
+                Positioned(
+                  right: 8,
+                  bottom: 8,
+                  child: AnimatedOpacity(
+                    opacity: _hovered ? 1.0 : 0.0,
+                    duration: const Duration(milliseconds: 160),
+                    child: Container(
+                      padding: const EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.65),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: const Icon(
+                        Icons.zoom_in_rounded,
+                        size: 16,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Opens a smooth frosted-glass full-screen gallery lightbox with zoom & navigation.
+void _openImageGallery(
+  BuildContext context, {
+  required List<String> images,
+  required int initialIndex,
+  required String title,
+}) {
+  showGeneralDialog<void>(
+    context: context,
+    barrierDismissible: true,
+    barrierLabel: 'Close screenshot viewer',
+    barrierColor: Colors.black.withValues(alpha: 0.72),
+    transitionDuration: const Duration(milliseconds: 280),
+    pageBuilder: (ctx, animation, secondaryAnimation) {
+      return _ImageGalleryLightbox(
+        images: images,
+        initialIndex: initialIndex,
+        title: title,
+      );
+    },
+    transitionBuilder: (ctx, animation, secondaryAnimation, child) {
+      final curvedFade = CurvedAnimation(
+        parent: animation,
+        curve: Curves.easeOut,
+      );
+      final curvedScale = CurvedAnimation(
+        parent: animation,
+        curve: Curves.easeOutBack,
+        reverseCurve: Curves.easeInCubic,
+      );
+      return BackdropFilter(
+        filter: ImageFilter.blur(
+          sigmaX: 10 * curvedFade.value,
+          sigmaY: 10 * curvedFade.value,
+        ),
+        child: FadeTransition(
+          opacity: curvedFade,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.88, end: 1.0).animate(curvedScale),
+            child: child,
+          ),
+        ),
+      );
+    },
+  );
+}
+
+class _ImageGalleryLightbox extends StatefulWidget {
+  const _ImageGalleryLightbox({
+    required this.images,
+    required this.initialIndex,
+    required this.title,
+  });
+
+  final List<String> images;
+  final int initialIndex;
+  final String title;
+
+  @override
+  State<_ImageGalleryLightbox> createState() => _ImageGalleryLightboxState();
+}
+
+class _ImageGalleryLightboxState extends State<_ImageGalleryLightbox> {
+  late int _currentIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentIndex = widget.initialIndex;
+  }
+
+  void _prev() {
+    setState(() {
+      _currentIndex =
+          (_currentIndex - 1 + widget.images.length) % widget.images.length;
+    });
+  }
+
+  void _next() {
+    setState(() {
+      _currentIndex = (_currentIndex + 1) % widget.images.length;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final screen = MediaQuery.sizeOf(context);
+    final hasMultiple = widget.images.length > 1;
+
+    return Center(
+      child: Material(
+        color: Colors.transparent,
+        child: Container(
+          constraints: BoxConstraints(
+            maxWidth: screen.width * 0.90,
+            maxHeight: screen.height * 0.90,
+          ),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: context.surfaceColor,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: context.colors.primary.withValues(alpha: 0.35),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.4),
+                blurRadius: 48,
+                offset: const Offset(0, 20),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Top bar: title + counter + close
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      widget.title,
+                      style: context.texts.titleLarge,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  if (hasMultiple) ...[
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: context.elevatedSurface,
+                        borderRadius: BorderRadius.circular(100),
+                        border: Border.all(color: context.borderColor),
+                      ),
+                      child: Text(
+                        '${_currentIndex + 1} / ${widget.images.length}',
+                        style: AppTheme.mono(
+                          fontSize: 12,
+                          color: context.primaryText,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                  ],
+                  IconButton(
+                    tooltip: 'Close',
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+
+              // Main zoomable HD image + optional Prev/Next arrows
+              Flexible(
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: Container(
+                        color: context.bgColor,
+                        child: InteractiveViewer(
+                          minScale: 1.0,
+                          maxScale: 3.5,
+                          child: AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 200),
+                            child: Image.asset(
+                              widget.images[_currentIndex],
+                              key: ValueKey(widget.images[_currentIndex]),
+                              fit: BoxFit.contain,
+                              filterQuality: FilterQuality.high,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (hasMultiple) ...[
+                      Positioned(
+                        left: 10,
+                        child: _GalleryNavButton(
+                          icon: Icons.chevron_left_rounded,
+                          onTap: _prev,
+                        ),
+                      ),
+                      Positioned(
+                        right: 10,
+                        child: _GalleryNavButton(
+                          icon: Icons.chevron_right_rounded,
+                          onTap: _next,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                hasMultiple
+                    ? 'Scroll or pinch to zoom  •  Use arrows to switch screenshots'
+                    : 'Scroll or pinch to zoom',
+                style: AppTheme.mono(fontSize: 11.5, color: context.mutedText),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _GalleryNavButton extends StatelessWidget {
+  const _GalleryNavButton({required this.icon, required this.onTap});
+  final IconData icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(
+            color: Colors.black.withValues(alpha: 0.62),
+            shape: BoxShape.circle,
+          ),
+          child: Icon(icon, color: Colors.white, size: 24),
+        ),
       ),
     );
   }
