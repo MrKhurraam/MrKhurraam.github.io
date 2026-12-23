@@ -6,21 +6,21 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="M. Khurram Shahzad — Senior Flutter Engineer (4+ years, 15+ shipped apps) specializing in production mobile apps (Android & iOS), offline-first Windows Desktop POS systems, EFTPOS/Stripe/eWAY payments, GoDEX EZPL & ESC/POS printing, Firebase/OneSignal notifications, and AI-assisted delivery.">
-  <meta name="keywords" content="Muhammad Khurram Shahzad, M. Khurram Shahzad, Senior Flutter Developer, Flutter Windows Desktop, Enterprise POS, Drift SQLite, Offline-First, EFTPOS, Stripe, eWAY, Firebase, OneSignal, Node.js, Laravel, Portfolio">
+  <meta name="description" content="M. Khurram Shahzad — Senior Flutter Engineer (Mobile & Desktop) with 4+ years of production experience shipping iOS, Android, and Windows POS systems with offline-first Drift SQLite sync, EFTPOS/Stripe/eWAY payments, GoDEX EZPL & ESC/POS hardware printing, and Firebase/OneSignal notifications.">
+  <meta name="keywords" content="Muhammad Khurram Shahzad, M. Khurram Shahzad, Senior Flutter Engineer, Flutter Mobile, Flutter Windows Desktop, Enterprise POS, Drift SQLite, Offline-First, EFTPOS, Stripe, eWAY, Firebase, OneSignal, Node.js, Laravel">
   <meta name="author" content="Muhammad Khurram Shahzad">
   <link rel="canonical" href="https://mrkhurraam.github.io/">
 
   <!-- Open Graph / LinkedIn / WhatsApp -->
-  <meta property="og:title" content="M. Khurram Shahzad — Senior Flutter Engineer">
-  <meta property="og:description" content="4+ years shipping production Flutter mobile & Windows Desktop POS apps — EFTPOS, Stripe, eWAY, Drift SQLite offline sync, GoDEX EZPL printing, Firebase & OneSignal.">
+  <meta property="og:title" content="M. Khurram Shahzad — Senior Flutter Engineer (Mobile & Desktop)">
+  <meta property="og:description" content="4+ years shipping production Flutter mobile & Windows POS systems — offline-first Drift SQLite & mutex sync, EFTPOS/Stripe/eWAY payments, GoDEX EZPL printing, and real-time Socket.IO.">
   <meta property="og:url" content="https://mrkhurraam.github.io/">
   <meta property="og:type" content="website">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="M. Khurram Shahzad — Senior Flutter Engineer">
-  <meta name="twitter:description" content="Senior Flutter Engineer — Mobile, Offline-First Desktop POS, EFTPOS/Stripe/eWAY Payments, Firebase & OneSignal.">
+  <meta name="twitter:title" content="M. Khurram Shahzad — Senior Flutter Engineer (Mobile & Desktop)">
+  <meta name="twitter:description" content="Production Flutter Mobile & Windows Desktop POS, Offline-First Sync, EFTPOS/Stripe/eWAY Payments, and Hardware Integrations.">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -31,7 +31,7 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>M. Khurram Shahzad — Senior Flutter Developer</title>
+  <title>M. Khurram Shahzad — Senior Flutter Engineer (Mobile &amp; Desktop)</title>
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,10 +44,9 @@
     "@type": "Person",
     "name": "Muhammad Khurram Shahzad",
     "alternateName": "M. Khurram Shahzad",
-    "jobTitle": "Senior Flutter Engineer",
+    "jobTitle": "Senior Flutter Engineer (Mobile & Desktop)",
     "url": "https://mrkhurraam.github.io/",
     "email": "mailto:mkhurram.dev@gmail.com",
-    "telephone": "+923001770290",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Rawalpindi",
@@ -59,10 +58,9 @@
     ],
     "knowsAbout": [
       "Flutter", "Dart", "Windows Desktop POS", "Offline-First Architecture",
-      "Drift SQLite", "Provider", "BLoC", "Riverpod", "GetX",
+      "Drift SQLite", "Mutex Concurrency", "Provider", "BLoC", "Riverpod", "GetX",
       "EFTPOS Servers", "Stripe", "eWAY", "GoDEX EZPL Thermal Printing",
-      "ESC/POS Printing", "Socket.IO", "Firebase FCM", "OneSignal",
-      "Node.js", "Laravel", "Python Flask", "App Security & Cryptography"
+      "ESC/POS Printing", "Socket.IO", "Firebase FCM", "OneSignal", "Node.js", "Laravel"
     ]
   }
   </script>
@@ -73,36 +71,9 @@
       padding: 0;
       width: 100%;
       height: 100%;
-      background-color: #F8FAFC;
+      background-color: #F9FCFB;
       overflow: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-    .splash {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: #F8FAFC;
-      color: #0F172A;
-      gap: 16px;
-      z-index: 0;
-      transition: opacity 0.3s ease;
-    }
-    .loader-ring {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 2.5px solid rgba(13, 148, 136, 0.2);
-      border-top-color: #0D9488;
-      animation: spin 0.85s linear infinite;
-    }
-    .splash-label {
-      font-size: 13px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #475569;
     }
     .seo-content {
       position: absolute;
@@ -115,70 +86,47 @@
       white-space: nowrap;
       border: 0;
     }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
   </style>
 </head>
 <body>
-  <div id="loading" class="splash" aria-hidden="true">
-    <div class="loader-ring"></div>
-    <div class="splash-label">Loading Portfolio...</div>
-  </div>
-
   <!-- Semantic HTML content for search engines, screen readers, and static crawlers -->
   <main class="seo-content">
     <header>
-      <h1>M. Khurram Shahzad — Senior Flutter Engineer</h1>
-      <p>Senior Flutter Engineer with 4+ years of production experience and 15+ shipped apps across Android, iOS, Windows Desktop, and Web — specializing in offline-first POS systems, EFTPOS/Stripe/eWAY payments, GoDEX EZPL &amp; ESC/POS hardware printing, Firebase &amp; OneSignal notifications, and AI-assisted delivery.</p>
-      <p>Contact: <a href="mailto:mkhurram.dev@gmail.com">mkhurram.dev@gmail.com</a> | <a href="mailto:mrkhurraam@gmail.com">mrkhurraam@gmail.com</a> | <a href="https://wa.me/923001770290">WhatsApp (+92 300 1770290)</a> | <a href="https://github.com/MrKhurraam">GitHub</a> | <a href="https://www.linkedin.com/in/muhammad-khurram-shahzad-416218239">LinkedIn</a></p>
+      <h1>M. Khurram Shahzad — Senior Flutter Engineer (Mobile &amp; Desktop)</h1>
+      <p>Senior Flutter Engineer with 4+ years of production experience shipping 15+ commercial applications across Android, iOS, Windows Desktop, and Web — specializing in offline-first POS systems, Drift SQLite mutex synchronization, EFTPOS/Stripe/eWAY payments, GoDEX EZPL &amp; ESC/POS hardware printing, and real-time Socket.IO &amp; push notification pipelines.</p>
+      <p>Contact: <a href="mailto:mkhurram.dev@gmail.com">mkhurram.dev@gmail.com</a> | <a href="https://github.com/MrKhurraam">GitHub</a> | <a href="https://www.linkedin.com/in/muhammad-khurram-shahzad-416218239">LinkedIn</a> | <a href="https://wa.me/923001770290">WhatsApp</a></p>
     </header>
     <section>
-      <h2>Selected Shipped Projects</h2>
+      <h2>Flagship Case Studies</h2>
       <ul>
-        <li><strong>UOW Pulse</strong> (Impact IT Solutions — Android &amp; iOS): Campus ordering, digital coupons &amp; Socket.IO updates. <a href="https://play.google.com/store/apps/details?id=com.iitsols.pulseuowltd&hl=en">Google Play</a> | <a href="https://apps.apple.com/us/app/uow-pulse-ltd/id6476544403">App Store</a></li>
-        <li><strong>Impact Reporting</strong> (Impact IT Solutions — Android): Real-time business analytics &amp; sales trend graphs. <a href="https://play.google.com/store/apps/details?id=com.iitsols.ireport&hl=en">Google Play</a></li>
-        <li><strong>iBookPOS &amp; iPOS</strong> (Impact IT Solutions — Windows Desktop &amp; Tablet): Offline-first Flutter POS with Drift SQLite, mutex sync, EFTPOS terminals, GoDEX EZPL label printing, ESC/POS receipts &amp; 90k+ record imports.</li>
-        <li><strong>eleMED™</strong> (Koderspoint — Android &amp; iOS): 4-module telehealth app with ZegoCloud HD video, live ambulance GPS &amp; Stripe. <a href="https://play.google.com/store/apps/details?id=com.elemed.app&hl=en&gl=US">Google Play</a> | <a href="https://apps.apple.com/pk/app/elemed/id6451230141?platform=iphone">App Store</a></li>
-        <li><strong>MyClickerr</strong> (Koderspoint — Android &amp; iOS): Photographer booking marketplace with Stripe &amp; Firebase chat. <a href="https://play.google.com/store/apps/details?id=com.dexcode.photo_lab">Google Play</a> | <a href="https://apps.apple.com/in/app/my-clickerr/id1670190038?platform=iphone">App Store</a></li>
-        <li><strong>Qout</strong> (CodePro — Android): Interactive mental-skills &amp; learning platform. <a href="https://play.google.com/store/apps/details?id=net.qout.app">Google Play</a></li>
-        <li><strong>IIH — Insurance &amp; TPA Companion</strong> (CodePro — Android): Healthcare provider network &amp; medical profiles. <a href="https://play.google.com/store/apps/details?id=iih.tpa.com">Google Play</a></li>
+        <li><strong>iBookPOS &amp; iPOS (Impact IT Solutions — Windows Desktop &amp; Tablet)</strong>: Enterprise offline-first POS deployed across multi-outlet retail environments. Owned Drift (SQLite) offline transaction queues with mutex-safe concurrency, EFTPOS terminal integration, GoDEX DT2 EZPL/ZPL thermal label printing, ESC/POS receipts, and batched 90,000+ record catalog imports without blocking front-desk checkout.</li>
+        <li><strong>UOW Pulse (Impact IT Solutions — Android &amp; iOS)</strong>: Official campus ordering, perks, and digital barcode app with live Socket.IO order updates and rich push notifications. <a href="https://play.google.com/store/apps/details?id=com.iitsols.pulseuowltd&hl=en">Google Play</a> | <a href="https://apps.apple.com/us/app/uow-pulse-ltd/id6476544403">App Store</a></li>
+        <li><strong>eleMED™ (Koderspoint — Android &amp; iOS)</strong>: 4-module telehealth and ambulance dispatch platform (Patient, Doctor, Dispatcher, Driver) integrating ZegoCloud HD video consultations, live Google Maps GPS tracking, Firebase chat, OneSignal alerts, and Stripe payments. <a href="https://play.google.com/store/apps/details?id=com.elemed.app&hl=en&gl=US">Google Play</a> | <a href="https://apps.apple.com/pk/app/elemed/id6451230141?platform=iphone">App Store</a></li>
+        <li><strong>Impact Reporting (Impact IT Solutions — Android)</strong>: Executive mobile analytics dashboard visualizing multi-outlet sales trends, order volumes, and revenue KPIs with fl_chart and GetX. <a href="https://play.google.com/store/apps/details?id=com.iitsols.ireport&hl=en">Google Play</a></li>
+      </ul>
+      <h2>Additional Shipped Apps &amp; Open Source</h2>
+      <p>Note: Enterprise desktop POS deployments are private client systems; some older client mobile apps may vary by regional store availability.</p>
+      <ul>
+        <li><strong>MyClickerr</strong> (Android &amp; iOS): Photographer directory &amp; Stripe booking marketplace. <a href="https://play.google.com/store/apps/details?id=com.dexcode.photo_lab">Google Play</a> | <a href="https://apps.apple.com/in/app/my-clickerr/id1670190038?platform=iphone">App Store</a></li>
+        <li><strong>Qout</strong> (CodePro — Android): Interactive learning platform with RTL/LTR support. <a href="https://play.google.com/store/apps/details?id=net.qout.app">Google Play</a></li>
+        <li><strong>IIH — Insurance &amp; TPA Companion</strong> (CodePro — Android): Healthcare provider network portal. <a href="https://play.google.com/store/apps/details?id=iih.tpa.com">Google Play</a></li>
         <li><strong>Alpha Study Center</strong> (CodePro — Android): IB, IGCSE &amp; SAT education app. <a href="https://play.google.com/store/apps/details?id=com.alpha.edujo">Google Play</a></li>
-        <li><strong>Dressage Coach</strong> (Koderspoint — Android): Equestrian coaching, video tracking &amp; lesson planning. <a href="https://play.google.com/store/apps/details?id=com.devsintech.dressagecoach&hl=en&gl=US">Google Play</a></li>
-        <li><strong>Future Face — AI Age Travel</strong> (Khastech Solutions — Android): AI-powered age progression app. <a href="https://play.google.com/store/apps/details?id=com.kt.future_face">Google Play</a></li>
-        <li><strong>Pak Currency Converter &amp; Info</strong> (Khastech Solutions — Android &amp; iOS): SBP security guide &amp; live FX converter. <a href="https://play.google.com/store/apps/details?id=com.oef.real.currencyscanner.free">Google Play</a> | <a href="https://apps.apple.com/in/app/pak-currency-converter-info/id6443694090">App Store</a></li>
+        <li><strong>Dressage Coach</strong> (Koderspoint — Android): Coaching &amp; video tracking app. <a href="https://play.google.com/store/apps/details?id=com.devsintech.dressagecoach&hl=en&gl=US">Google Play</a></li>
         <li><strong>Car Model Recognizer</strong> (Open Source): Flutter + Python Flask + PyTorch vehicle recognition. <a href="https://github.com/MrKhurraam/CarModelRecognizer">GitHub</a></li>
       </ul>
     </section>
     <section>
       <h2>Experience &amp; Recognition</h2>
       <ul>
-        <li>Mid-Senior Flutter Desktop &amp; Mobile Developer — Impact IT Solutions (Jul 2024 – Present)</li>
-        <li>Part-Time Flutter Developer — CodePro (3 live Google Play apps)</li>
-        <li>Mid-Senior Flutter &amp; Junior Laravel Developer — Koderspoint (Feb 2023 – Jul 2024) — <a href="https://www.linkedin.com/posts/muhammad-khurram-shahzad-416218239_employeeoftheyear-gratitude-koderspoint-share-7149462321046753280-X0U9">Employee of the Year</a></li>
-        <li>Flutter Developer — Khastech Solutions (Jul 2022 – Dec 2022)</li>
-        <li>BS Information Technology — PMAS Arid Agriculture University, Rawalpindi (Jul 2022)</li>
+        <li><strong>Senior Flutter Engineer (Mobile &amp; Desktop)</strong> — Impact IT Solutions (Jul 2024 – Present): Owned enterprise Windows POS architecture, offline-first synchronization, hardware printing, and live Play Store / App Store releases (UOW Pulse, Impact Reporting).</li>
+        <li><strong>Flutter Engineer (Contract)</strong> — CodePro: Delivered 3 production Android apps (Qout, IIH, Alpha Study Center) across EdTech and Healthcare Insurance.</li>
+        <li><strong>Flutter Engineer</strong> — Koderspoint (Feb 2023 – Jul 2024): Awarded <a href="https://www.linkedin.com/posts/muhammad-khurram-shahzad-416218239_employeeoftheyear-gratitude-koderspoint-share-7149462321046753280-X0U9">Employee of the Year</a>; shipped multi-module telehealth, booking marketplace, and coaching apps across Android &amp; iOS alongside Laravel API integrations.</li>
+        <li><strong>Flutter Developer</strong> — Khastech Solutions (Jul 2022 – Dec 2022): Shipped 3 consumer apps to Google Play and the Apple App Store.</li>
+        <li><strong>BS Information Technology</strong> — PMAS Arid Agriculture University, Rawalpindi (Jul 2022).</li>
       </ul>
     </section>
   </main>
 
-  <script>
-    function hideLoader() {
-      var loader = document.getElementById('loading');
-      if (loader) {
-        loader.style.opacity = '0';
-        setTimeout(function () { if (loader.parentNode) loader.remove(); }, 250);
-      }
-    }
-    window.addEventListener('flutter-first-frame', hideLoader);
-    var observer = new MutationObserver(function () {
-      if (document.querySelector('flutter-view')) {
-        hideLoader();
-        observer.disconnect();
-      }
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

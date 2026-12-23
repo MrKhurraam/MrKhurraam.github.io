@@ -21,12 +21,10 @@ class _ProjectsSectionState extends State<ProjectsSection> {
   ProjectCategory _category = ProjectCategory.all;
 
   static const _spotlightIds = [
-    'uow-pulse',
-    'impact-reporting',
     'ibookpos',
-    'future-face',
-    'dressage-coach',
-    'alpha-study',
+    'uow-pulse',
+    'elemed',
+    'impact-reporting',
   ];
 
   List<ProjectItem> get _spotlights => _spotlightIds
@@ -45,11 +43,12 @@ class _ProjectsSectionState extends State<ProjectsSection> {
         children: [
           const SectionHeader(
             index: '03',
-            eyebrow: 'Selected Work',
-            title: 'Shipped Systems & Live Apps.',
+            eyebrow: 'Flagship Case Studies',
+            title: 'Production Systems & Live Apps.',
             subtitle:
-                'Live mobile apps and desktop platforms with real store icons '
-                'and screenshots. Click any project to view full details.',
+                'Four core systems highlighting offline-first POS architecture, '
+                'hardware printing, real-time telehealth, and live campus commerce. '
+                'Click any project to inspect architecture & highlights.',
           ),
           const SizedBox(height: 36),
 
@@ -94,7 +93,15 @@ class _ProjectsSectionState extends State<ProjectsSection> {
             'All ${PortfolioData.projects.length} Projects',
             style: context.texts.headlineMedium,
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 6),
+          Text(
+            'Enterprise desktop POS systems are private client deployments; older client mobile apps may vary by regional store availability.',
+            style: context.texts.bodyMedium?.copyWith(
+              fontSize: 13,
+              color: context.mutedText,
+            ),
+          ),
+          const SizedBox(height: 16),
 
           Wrap(
             spacing: 8,

@@ -30,14 +30,14 @@ class PortfolioData {
       'https://www.linkedin.com/posts/muhammad-khurram-shahzad-416218239_employeeoftheyear-gratitude-koderspoint-share-7149462321046753280-X0U9';
 
   static const String aboutStory =
-      'I’m a Senior Flutter Engineer with 4+ years of production experience building '
-      'complex business applications across Android, iOS, Windows Desktop, and Web — '
-      'where data consistency, offline reliability, hardware communication, and '
-      'performance matter as much as clean UI.\n\n'
-      'My hands-on work covers offline-first POS systems with mutex-safe SQLite/Drift '
-      'queues, EFTPOS servers, Stripe & eWAY payments, GoDEX EZPL & ESC/POS thermal '
-      'printing, large-scale data imports (90k+ records), Firebase & OneSignal push '
-      'notifications, and AI-assisted engineering with ChatGPT, Gemini & coding agents.';
+      'I’m a Senior Flutter Engineer with 4+ years of production experience shipping '
+      'business-critical mobile and Windows desktop applications — where database '
+      'consistency, offline reliability, hardware protocols, and payment accuracy '
+      'matter as much as clean UI.\n\n'
+      'My core work centers on offline-first POS systems (Drift SQLite + mutex-safe '
+      'queues handling 90k+ catalog rows with batched imports), EFTPOS / Stripe / eWAY '
+      'payments, GoDEX EZPL & ESC/POS thermal printing, and real-time Socket.IO, '
+      'Firebase FCM & OneSignal notification pipelines.';
 
   static const List<({String value, String label})> heroStats = [
     (value: '4+', label: 'Years in Flutter'),
@@ -559,10 +559,10 @@ class PortfolioData {
         'Dio',
       ],
       highlights: [
-        'Offline-first Drift (SQLite) order queue with connectivity_plus & mutex-safe sync',
-        'EFTPOS payment terminal integration, split tenders, vouchers & GST reconciliation',
-        'GoDEX DT2 thermal label printing (EZPL/ZPL) & 58mm/80mm ESC/POS receipts',
-        'Large-scale stock import & optimization handling 90,000+ inventory records',
+        'Offline-first Drift (SQLite) order queue using connectivity_plus & mutex locking to prevent duplicate writes',
+        'EFTPOS terminal handshake, split tenders, vouchers & end-of-day GST reconciliation',
+        'GoDEX DT2 thermal label printing (ZPL → EZPL adaptation) & 58mm/80mm ESC/POS receipts',
+        'Batched 90,000+ record catalog import & startup profiling to keep checkout latency low',
       ],
       accentColor: AppColors.accentGold,
       icon: Icons.point_of_sale_rounded,
@@ -662,61 +662,61 @@ class PortfolioData {
     ),
   ];
 
-  // ── Experience Timeline ────────────────────────────────────────────────────
+  // ── Experience Timeline (Impact-Focused & Consistent Seniority) ────────────
   static const List<ExperienceItem> experience = [
     ExperienceItem(
-      role: 'Mid-Senior Flutter Desktop & Mobile Developer',
+      role: 'Senior Flutter Engineer (Mobile & Desktop)',
       company: 'Impact IT Solutions',
       period: 'Jul 2024 – Present',
       badge: 'Current',
       summary:
-          'Leading Flutter engineering across enterprise Windows Desktop POS platforms '
-          'and commercial mobile apps for retail, university, and hospitality clients.',
+          'Owning Flutter architecture and production reliability across multi-outlet '
+          'Windows Desktop POS systems and live iOS & Android apps.',
       highlights: [
-        'Architected & maintained iBookPOS and iPOS with Drift (SQLite), Socket.IO sync, PC-EFTPOS terminals & ESC/POS thermal printing.',
-        'Built & shipped UOW Pulse (University of Wollongong) and Impact Reporting on Google Play.',
+        'Engineered offline-first Drift (SQLite) sync with mutex locking, EFTPOS payment terminals, GoDEX EZPL & ESC/POS thermal printing, and 90k+ row catalog imports across iBookPOS & iPOS.',
+        'Shipped and maintained UOW Pulse (Android & iOS) and Impact Reporting (Android) with Node.js / Socket.IO real-time updates.',
       ],
       accentColor: AppColors.primary,
     ),
     ExperienceItem(
-      role: 'Part-Time Flutter Developer',
+      role: 'Flutter Engineer (Part-Time Contract)',
       company: 'CodePro (Code-Pro.io)',
       period: 'Part-Time Contract',
       badge: '3 Live Apps',
       summary:
-          'Collaborated remotely with CodePro to deliver production Android & cross-platform '
-          'apps across EdTech and Healthcare Insurance verticals.',
+          'Delivered three production Android applications end-to-end across EdTech '
+          'and Healthcare Insurance verticals.',
       highlights: [
-        'Shipped Qout (interactive learning), IIH (health insurance TPA network), and Alpha Study Center (IB/IGCSE/SAT) to Google Play.',
-        'Delivered bilingual RTL/LTR interfaces, clean API integrations, and production releases.',
+        'Shipped Qout (interactive learning), IIH (healthcare TPA provider network), and Alpha Study Center (IB/IGCSE/SAT) live to Google Play.',
+        'Implemented bilingual RTL/LTR layouts, REST API integrations, and production store releases.',
       ],
       accentColor: AppColors.secondary,
     ),
     ExperienceItem(
-      role: 'Mid-Senior Flutter Developer & Junior Laravel Developer',
+      role: 'Flutter Engineer',
       company: 'Koderspoint',
       period: 'Feb 2023 – Jul 2024',
       badge: 'Employee of the Year',
       badgeUrl: koderspointAwardUrl,
       summary:
-          'Delivered complex multi-module client applications in Flutter alongside '
-          'Laravel REST APIs, admin panels, and real-time Firebase architectures.',
+          'Led Flutter delivery on multi-module client applications with Stripe '
+          'payments, real-time tracking, video calling, and Laravel / Firebase backends.',
       highlights: [
-        'Awarded Employee of the Year & Employee of the Month (Aug 2023).',
-        'Shipped eleMED™ (telehealth + ambulance tracking), MyClickerr (booking marketplace), Dressage Coach, Grandma’s Recipes & MeMood.',
+        'Awarded Employee of the Year & Employee of the Month (Aug 2023) for ownership, architecture quality, and on-time releases.',
+        'Shipped eleMED™ (4-module telehealth + ambulance GPS), MyClickerr (booking marketplace), and Dressage Coach across Google Play & App Store.',
       ],
       accentColor: AppColors.accentGold,
     ),
     ExperienceItem(
-      role: 'Flutter Intern → Junior Flutter Developer',
+      role: 'Flutter Developer',
       company: 'Khastech Solutions',
       period: 'Jul 2022 – Dec 2022',
       badge: '3 Live Apps',
       summary:
-          'Fast-tracked from intern to junior developer, shipping consumer utility, '
-          'EdTech, and AI face-aging apps to Google Play and the Apple App Store.',
+          'Progressed rapidly from intern to full-time developer, shipping consumer '
+          'mobile apps to Google Play and the Apple App Store.',
       highlights: [
-        'Shipped Pak Currency Converter (Android & iOS), Future Face AI, and All-in-One Class 3 Textbooks.',
+        'Delivered Pak Currency Converter (Android & iOS), Future Face AI, and All-in-One Class 3 Textbooks.',
       ],
       accentColor: AppColors.accentRose,
     ),
@@ -725,11 +725,11 @@ class PortfolioData {
       company: 'PMAS Arid Agriculture University, Rawalpindi',
       period: 'Graduated Jul 2022',
       summary:
-          'Completed a 4-year Bachelor’s degree in Information Technology with a strong '
-          'foundation in software engineering, databases, and machine learning.',
+          '4-year Bachelor’s degree in Information Technology with a foundation in '
+          'software engineering, databases, and applied computer vision.',
       highlights: [
-        'Served as a University Teacher Assistant (TA) mentoring students in programming.',
-        'Built an AI Car Model Recognizer (Flutter + Flask + PyTorch) as Final Year Project.',
+        'Mentored undergraduate programming students as a University Teacher Assistant (TA).',
+        'Built an AI Car Model Recognizer (Flutter + Python Flask + PyTorch) as Final Year Project.',
       ],
       accentColor: AppColors.primary,
     ),

@@ -51,30 +51,11 @@ class ContactSection extends StatelessWidget {
           ),
           const SizedBox(height: 28),
 
-          // Primary contact buttons (WhatsApp + Email + Phone + LinkedIn + GitHub)
+          // Primary contact buttons (Single Primary Email + LinkedIn + GitHub + Secondary WhatsApp)
           Wrap(
             spacing: 12,
             runSpacing: 12,
             children: [
-              FilledButton.icon(
-                onPressed: () =>
-                    LinkHelper.openUrl(context, PortfolioData.whatsappUrl),
-                icon: const Icon(FontAwesomeIcons.whatsapp, size: 17),
-                label: const Text('Chat on WhatsApp'),
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.whatsapp,
-                  foregroundColor: Colors.white,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 22, vertical: 18),
-                  textStyle: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 14,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-              ),
               FilledButton.icon(
                 onPressed: () => LinkHelper.openUrl(
                   context,
@@ -91,41 +72,6 @@ class ContactSection extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
                   ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-              ),
-              OutlinedButton.icon(
-                onPressed: () => LinkHelper.openUrl(
-                  context,
-                  'mailto:${PortfolioData.secondaryEmail}?subject=Hello%20Khurram',
-                ),
-                icon: const Icon(Icons.alternate_email_rounded, size: 16),
-                label: const Text(PortfolioData.secondaryEmail),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: context.primaryText,
-                  side: BorderSide(color: context.borderColor),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-              ),
-              OutlinedButton.icon(
-                onPressed: () => LinkHelper.copyToClipboard(
-                  context,
-                  PortfolioData.phone,
-                  message: 'Phone copied: ${PortfolioData.phone}',
-                ),
-                icon: const Icon(Icons.phone_outlined, size: 16),
-                label: const Text(PortfolioData.phone),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: context.primaryText,
-                  side: BorderSide(color: context.borderColor),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -161,6 +107,25 @@ class ContactSection extends StatelessWidget {
                   ),
                 ),
               ),
+              OutlinedButton.icon(
+                onPressed: () =>
+                    LinkHelper.openUrl(context, PortfolioData.whatsappUrl),
+                icon: const Icon(
+                  FontAwesomeIcons.whatsapp,
+                  size: 16,
+                  color: AppColors.whatsapp,
+                ),
+                label: const Text('WhatsApp'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: context.primaryText,
+                  side: BorderSide(color: context.borderColor),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 52),
@@ -179,7 +144,7 @@ class ContactSection extends StatelessWidget {
                 ),
               ),
               Text(
-                '${PortfolioData.phone}  •  ${PortfolioData.email}  •  ${PortfolioData.secondaryEmail}',
+                '${PortfolioData.email}  •  ${PortfolioData.location}',
                 style: AppTheme.mono(
                   fontSize: 11.5,
                   color: context.secondaryText,

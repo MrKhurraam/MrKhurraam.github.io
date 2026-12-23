@@ -111,9 +111,9 @@ class HeroSection extends StatelessWidget {
 
         // Crisp subtitle
         Text(
-          'Senior Flutter Engineer specializing in production mobile apps, '
-          'offline-first Windows POS systems, EFTPOS / Stripe / eWAY payments, '
-          'GoDEX & ESC/POS hardware, and AI-assisted software delivery.',
+          'Senior Flutter Engineer (Mobile & Desktop) shipping production iOS & '
+          'Android apps and offline-first Windows POS systems with EFTPOS / Stripe / '
+          'eWAY payments, GoDEX EZPL & ESC/POS hardware, and real-time sync.',
           style: context.texts.bodyLarge?.copyWith(
             fontSize: isMobile ? 15.5 : 17.5,
             color: context.secondaryText,
@@ -309,7 +309,7 @@ class _DeveloperSnapshotCard extends StatelessWidget {
                       style: context.texts.titleLarge,
                     ),
                     Text(
-                      'Senior Flutter Developer',
+                      'Senior Flutter Engineer (Mobile & Desktop)',
                       style: AppTheme.mono(
                         fontSize: 12,
                         color: context.colors.primary,
@@ -350,10 +350,9 @@ class _DeveloperSnapshotCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           const _SnapshotRow(
-            icon: Icons.phone_outlined,
-            label: 'Direct Contact',
-            value:
-                '${PortfolioData.phone}\n${PortfolioData.email} • ${PortfolioData.secondaryEmail}',
+            icon: Icons.mail_outline_rounded,
+            label: 'Primary Contact',
+            value: PortfolioData.email,
           ),
           const SizedBox(height: 20),
           const Wrap(
@@ -501,9 +500,9 @@ class _ProductionGlanceStrip extends StatelessWidget {
       detail: 'AES / SHA-256 • OAuth2 • Vaults',
     ),
     (
-      icon: Icons.auto_awesome_outlined,
-      title: 'AI-Assisted Engineering',
-      detail: 'ChatGPT • Gemini • Coding Agents',
+      icon: Icons.speed_rounded,
+      title: 'Scale & Performance',
+      detail: '90k+ Row Imports • Isolates • Profiling',
     ),
   ];
 
