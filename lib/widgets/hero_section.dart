@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../core/theme/app_theme.dart';
@@ -272,24 +273,7 @@ class _DeveloperSnapshotCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Container(
-                width: 60,
-                height: 60,
-                padding: const EdgeInsets.all(2.5),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: context.colors.primary,
-                    width: 2,
-                  ),
-                ),
-                child: ClipOval(
-                  child: Image.asset(
-                    PortfolioData.avatarAsset,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
+              const _InteractiveAvatar(),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -450,6 +434,185 @@ class _SnapshotRow extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: row,
+      ),
+    );
+  }
+}
+
+/// Interactive profile avatar with subtle hover zoom + frosted-glass spring lightbox.
+class _InteractiveAvatar extends StatefulWidget {
+  const _InteractiveAvatar();
+
+  @override
+  State<_InteractiveAvatar> createState() => _InteractiveAvatarState();
+}
+
+class _InteractiveAvatarState extends State<_InteractiveAvatar> {
+  bool _hovered = false;
+
+  void _openLightbox(BuildContext context) {
+    showGeneralDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: 'Close profile photo',
+      barrierColor: Colors.black.withValues(alpha: 0.58),
+      transitionDuration: const Duration(milliseconds: 340),
+      pageBuilder: (ctx, animation, secondaryAnimation) {
+        return Center(
+          child: Material(
+            color: Colors.transparent,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: Container(
+                margin: const EdgeInsets.all(24),
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: ctx.surfaceColor,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(
+                    color: ctx.colors.primary.withValues(alpha: 0.45),
+                    width: 1.5,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.32),
+                      blurRadius: 44,
+                      offset: const Offset(0, 18),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Stack(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(18),
+                          child: AspectRatio(
+                            aspectRatio: 1,
+                            child: Image.asset(
+                              PortfolioData.avatarAsset,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          top: 10,
+                          right: 10,
+                          child: MouseRegion(
+                            cursor: SystemMouseCursors.click,
+                            child: GestureDetector(
+                              onTap: () => Navigator.of(ctx).pop(),
+                              child: Container(
+                                width: 34,
+                                height: 34,
+                                decoration: BoxDecoration(
+                                  color: Colors.black.withValues(alpha: 0.55),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(
+                                  Icons.close_rounded,
+                                  size: 18,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      PortfolioData.shortName,
+                      style: ctx.texts.titleLarge,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Senior Flutter Engineer (Mobile & Desktop)',
+                      style: AppTheme.mono(
+                        fontSize: 12,
+                        color: ctx.colors.primary,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+      transitionBuilder: (ctx, animation, secondaryAnimation, child) {
+        final curvedScale = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutBack,
+          reverseCurve: Curves.easeInCubic,
+        );
+        final curvedFade = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOut,
+        );
+
+        return BackdropFilter(
+          filter: ImageFilter.blur(
+            sigmaX: 10 * curvedFade.value,
+            sigmaY: 10 * curvedFade.value,
+          ),
+          child: FadeTransition(
+            opacity: curvedFade,
+            child: ScaleTransition(
+              scale: Tween<double>(begin: 0.72, end: 1.0).animate(curvedScale),
+              child: child,
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: 'View photo',
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
+        child: GestureDetector(
+          onTap: () => _openLightbox(context),
+          child: AnimatedScale(
+            scale: _hovered ? 1.08 : 1.0,
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOutCubic,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              width: 60,
+              height: 60,
+              padding: const EdgeInsets.all(2.5),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: context.colors.primary,
+                  width: _hovered ? 2.6 : 2,
+                ),
+                boxShadow: _hovered
+                    ? [
+                        BoxShadow(
+                          color: context.colors.primary.withValues(alpha: 0.35),
+                          blurRadius: 14,
+                        ),
+                      ]
+                    : const [],
+              ),
+              child: ClipOval(
+                child: Image.asset(
+                  PortfolioData.avatarAsset,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
