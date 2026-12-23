@@ -292,10 +292,6 @@ class PortfolioData {
       ],
       accentColor: AppColors.accentRose,
       icon: Icons.local_hospital_rounded,
-      playStoreUrl:
-          'https://play.google.com/store/apps/details?id=com.elemed.app&hl=en&gl=US',
-      appStoreUrl:
-          'https://apps.apple.com/pk/app/elemed/id6451230141?platform=iphone',
       iconAsset: 'assets/images/apps/elemed_icon.png',
       featured: true,
     ),
@@ -326,10 +322,6 @@ class PortfolioData {
       ],
       accentColor: AppColors.primary,
       icon: Icons.camera_rounded,
-      playStoreUrl:
-          'https://play.google.com/store/apps/details?id=com.dexcode.photo_lab',
-      appStoreUrl:
-          'https://apps.apple.com/in/app/my-clickerr/id1670190038?platform=iphone',
       iconAsset: 'assets/images/apps/myclickerr_icon.png',
       screenshots: [
         'assets/images/apps/myclickerr_shot1.png',
